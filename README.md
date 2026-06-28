@@ -35,3 +35,9 @@ kubectl -n $NAMESPACE rollout restart ds/telegraf-ds
   repositories = ["influxdata/telegraf"]
   access_token = "${GITHUB_TOKEN}"
 ```
+
+Telegraf supports environment variable expansion in config files, like `"${GITHUB_TOKEN}"`. It also supports secret stores, but those use the `@{store_id:secret_name}` syntax, not Kubernetes Secret names directly. Kubernetes Secrets need to be mounted or injected into the container first. See;  https://docs.influxdata.com/telegraf/v1/configuration/
+
+
+
+
